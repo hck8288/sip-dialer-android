@@ -12,6 +12,7 @@
 package org.linphone.ui.main.dialer
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.os.Bundle
 import android.util.TypedValue
@@ -21,6 +22,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.GridLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -166,7 +168,10 @@ class DialerFragment : GenericFragment() {
     }
 
     private fun dial() {
-        val target = number.trim()
+        dialNumber(number.trim())
+    }
+
+    private fun dialNumber(target: String) {
         if (target.isEmpty()) return
 
         coreContext.postOnCoreThread { core ->
@@ -228,24 +233,48 @@ class DialerFragment : GenericFragment() {
             val rowView = LinearLayout(requireContext()).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(0, dp(7), 0, dp(7))
+                setPadding(0, dp(6), 0, dp(6))
                 isClickable = true
             }
 
-            val text = TextView(requireContext()).apply {
+            val avatar = TextView(requireContext()).apply {
+                text = row.name.take(1)
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.bc_white))
+                background = ContextCompat.getDrawable(requireContext(), R.drawable.dialer_avatar_bg)?.mutate()
+                backgroundTintList = ColorStateList.valueOf(avatarColor(row.name))
+            }
+            rowView.addView(avatar, LinearLayout.LayoutParams(dp(40), dp(40)))
+
+            val texts = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), 0, dp(8), 0)
+            }
+            val nameView = TextView(requireContext()).apply {
                 text = row.name
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
                 setTextColor(themeColor(R.attr.color_main2_900))
                 typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             }
-            rowView.addView(text, LinearLayout.LayoutParams(0, -2, 1f))
-
-            val timeView = TextView(requireContext()).apply {
-                setText(row.time)
+            texts.addView(nameView)
+            val subView = TextView(requireContext()).apply {
+                text = if (row.number.isNotEmpty() && row.number != row.name) "${row.number} · ${row.time}" else row.time
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
                 setTextColor(themeColor(R.attr.color_main2_500))
             }
-            rowView.addView(timeView)
+            texts.addView(subView)
+            rowView.addView(texts, LinearLayout.LayoutParams(0, -2, 1f))
+
+            val callButton = ImageView(requireContext()).apply {
+                setImageResource(R.drawable.phone)
+                setColorFilter(themeColor(R.attr.color_main1_500))
+                background = ContextCompat.getDrawable(requireContext(), R.drawable.circle_light_blue_button_background)
+                setPadding(dp(9), dp(9), dp(9), dp(9))
+                contentDescription = getString(R.string.dialer_call)
+                setOnClickListener { dialNumber(row.number) }
+            }
+            rowView.addView(callButton, LinearLayout.LayoutParams(dp(36), dp(36)))
 
             rowView.setOnClickListener {
                 number = row.number
@@ -259,6 +288,16 @@ class DialerFragment : GenericFragment() {
             }
             binding.recentsContainer.addView(divider, LinearLayout.LayoutParams(-1, 1))
         }
+    }
+
+    private fun avatarColor(seed: String): Int {
+        val colors = intArrayOf(
+            ContextCompat.getColor(requireContext(), R.color.orange_main_500),
+            ContextCompat.getColor(requireContext(), R.color.green_success_500),
+            ContextCompat.getColor(requireContext(), R.color.gray_main2_600),
+            ContextCompat.getColor(requireContext(), R.color.red_danger_500)
+        )
+        return colors[(seed.hashCode() and Int.MAX_VALUE) % colors.size]
     }
 
     private data class SimpleRecent(val name: String, val number: String, val time: String)
