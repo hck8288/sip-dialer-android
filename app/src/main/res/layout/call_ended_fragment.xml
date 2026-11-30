@@ -5,7 +5,6 @@
 
     <data>
         <import type="android.view.View" />
-        <import type="org.linphone.utils.TimestampUtils" />
         <variable
             name="viewModel"
             type="org.linphone.ui.call.viewmodel.CurrentCallViewModel" />
@@ -86,7 +85,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:text="@{TimestampUtils.durationToString(viewModel.callDuration == null ? 0 : viewModel.callDuration), default=`00:00`}"
+            android:text="00:00"
             android:textColor="@color/bc_white"
             android:textSize="20sp"
             android:textStyle="bold"

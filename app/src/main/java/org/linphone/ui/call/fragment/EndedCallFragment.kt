@@ -32,6 +32,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.linphone.LinphoneApplication.Companion.coreContext
+import org.linphone.utils.TimestampUtils
 import org.linphone.core.tools.Log
 import org.linphone.databinding.CallEndedFragmentBinding
 import org.linphone.ui.call.viewmodel.CurrentCallViewModel
@@ -79,6 +80,10 @@ class EndedCallFragment : GenericCallFragment() {
 
         binding.closeEnded.setOnClickListener {
             requireActivity().finish()
+        }
+
+        callViewModel.callDuration.observe(viewLifecycleOwner) { duration ->
+            binding.callDurationLabel.text = TimestampUtils.durationToString(duration ?: 0)
         }
 
         Log.i("$TAG Showing ended call fragment")
