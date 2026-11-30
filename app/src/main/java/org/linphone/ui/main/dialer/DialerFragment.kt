@@ -193,7 +193,7 @@ class DialerFragment : GenericFragment() {
             }
 
             val rows = logs.take(MAX_RECENTS).map { log ->
-                val address = log.address
+                val address = log.remoteAddress
                 val name = LinphoneUtils.getDisplayName(address)
                 val value = address?.username ?: ""
                 val time = TimestampUtils.timeToString(log.startDate)
