@@ -954,4 +954,10 @@
     <string name="onboarding_skip">稍后设置</string>
     <string name="onboarding_error_fill">请填写分机号与服务器</string>
     <string name="onboarding_error_server">服务器地址格式不正确</string>
+
+    <string name="onboarding_registering">注册中…</string>
+    <string name="onboarding_registered">注册成功，正在进入…</string>
+    <string name="onboarding_register_failed">注册失败：%1$s</string>
+    <string name="onboarding_retry">重试</string>
+    <string name="onboarding_register_timeout">注册超时，请检查服务器与端口</string>
 </resources>
