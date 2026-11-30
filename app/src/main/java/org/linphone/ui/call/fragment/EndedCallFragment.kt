@@ -31,6 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.core.tools.Log
 import org.linphone.databinding.CallEndedFragmentBinding
 import org.linphone.ui.call.viewmodel.CurrentCallViewModel
@@ -60,8 +61,7 @@ class EndedCallFragment : GenericCallFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Disable back gesture / button
-        requireActivity().onBackPressedDispatcher.addCallback { }
+        requireActivity().onBackPressedDispatcher.addCallback { requireActivity().finish() }
 
         callViewModel = requireActivity().run {
             ViewModelProvider(this)[CurrentCallViewModel::class.java]
@@ -71,31 +71,17 @@ class EndedCallFragment : GenericCallFragment() {
         binding.lifecycleOwner = viewLifecycleOwner
         binding.viewModel = callViewModel
 
+        binding.retryCall.setOnClickListener {
+            val address = callViewModel.currentCall.remoteAddress
+            coreContext.postOnCoreThread { coreContext.startAudioCall(address) }
+            requireActivity().finish()
+        }
+
+        binding.closeEnded.setOnClickListener {
+            requireActivity().finish()
+        }
+
         Log.i("$TAG Showing ended call fragment")
     }
 
-    override fun onResume() {
-        super.onResume()
-
-        lifecycleScope.launch {
-            withContext(Dispatchers.IO) {
-                if (callViewModel.terminatedByUser) {
-                    Log.i(
-                        "$TAG Call terminated by user, waiting 1 second before finishing activity"
-                    )
-                    delay(LOCALLY_TERMINATED_CALL_TIMEOUT)
-                } else {
-                    Log.i(
-                        "$TAG Call terminated by remote end, waiting 2 seconds before finishing activity"
-                    )
-                    delay(REMOTELY_TERMINATED_CALL_TIMEOUT)
-                }
-
-                withContext(Dispatchers.Main) {
-                    Log.i("$TAG Finishing activity")
-                    requireActivity().finish()
-                }
-            }
-        }
-    }
 }
