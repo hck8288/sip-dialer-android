@@ -20,25 +20,6 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/bottom_nav_bar_label_style"
-            android:id="@+id/contacts"
-            android:onClick="@{() -> viewModel.navigateToContacts()}"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:paddingTop="9dp"
-            android:paddingBottom="8dp"
-            android:drawableTop="@drawable/address_book"
-            android:background="@drawable/squircle_transparent_button_background"
-            android:drawablePadding="4dp"
-            android:drawableTint="@{viewModel.contactsSelected ? @color/main1_500 : @color/main2_600, default=@color/main2_600}"
-            android:text="@string/bottom_navigation_contacts_label"
-            textFont="@{viewModel.contactsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/calls"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <androidx.appcompat.widget.AppCompatTextView
-            style="@style/bottom_nav_bar_label_style"
             android:id="@+id/calls"
             android:onClick="@{() -> viewModel.navigateToHistory()}"
             android:layout_width="0dp"
@@ -52,8 +33,8 @@
             android:text="@string/bottom_navigation_calls_label"
             textFont="@{viewModel.callsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/conversations"
-            app:layout_constraintStart_toEndOf="@id/contacts"
+            app:layout_constraintEnd_toStartOf="@id/contacts"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -71,6 +52,25 @@
 
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/bottom_nav_bar_label_style"
+            android:id="@+id/contacts"
+            android:onClick="@{() -> viewModel.navigateToContacts()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="9dp"
+            android:paddingBottom="8dp"
+            android:drawableTop="@drawable/address_book"
+            android:background="@drawable/squircle_transparent_button_background"
+            android:drawablePadding="4dp"
+            android:drawableTint="@{viewModel.contactsSelected ? @color/main1_500 : @color/main2_600, default=@color/main2_600}"
+            android:text="@string/bottom_navigation_contacts_label"
+            textFont="@{viewModel.contactsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/conversations"
+            app:layout_constraintStart_toEndOf="@id/calls"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/bottom_nav_bar_label_style"
             android:id="@+id/conversations"
             android:onClick="@{() -> viewModel.navigateToConversations()}"
             android:layout_width="0dp"
@@ -85,8 +85,8 @@
             android:visibility="@{viewModel.hideConversations ? View.GONE : View.VISIBLE}"
             textFont="@{viewModel.conversationsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/meetings"
-            app:layout_constraintStart_toEndOf="@id/calls"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/contacts"
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -101,26 +101,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="@id/conversations"
             app:layout_constraintEnd_toEndOf="@id/conversations"/>
-
-        <androidx.appcompat.widget.AppCompatTextView
-            style="@style/bottom_nav_bar_label_style"
-            android:id="@+id/meetings"
-            android:onClick="@{() -> viewModel.navigateToMeetings()}"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:paddingTop="9dp"
-            android:paddingBottom="8dp"
-            android:drawableTop="@drawable/video_conference"
-            android:background="@drawable/squircle_transparent_button_background"
-            android:drawablePadding="4dp"
-            android:drawableTint="@{viewModel.meetingsSelected ? @color/main1_500 : @color/main2_600, default=@color/main2_600}"
-            android:text="@string/bottom_navigation_meetings_label"
-            android:visibility="@{viewModel.hideMeetings ? View.GONE : View.VISIBLE}"
-            textFont="@{viewModel.meetingsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/conversations"
-            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -10,8 +10,8 @@
     <color name="background_color_dark_mode">#191919</color>
     <color name="background_color_alt_dark_mode">#303030</color>
 
-    <color name="orange_main_100">#FFEACB</color>
-    <color name="orange_main_500">#FF5E00</color>
+    <color name="orange_main_100">#EAF1F6</color>
+    <color name="orange_main_500">#3F6E8C</color>
 
     <color name="gray_main2_100">#EEF6F8</color>
     <color name="gray_main2_200">#DFECF2</color>
@@ -23,7 +23,7 @@
     <color name="gray_main2_800">#22334D</color>
     <color name="gray_main2_900">#37475A</color>
 
-    <color name="gray_100">#F9F9F9</color>
+    <color name="gray_100">#F5F6F8</color>
     <color name="gray_200">#EDEDED</color>
     <color name="gray_200_night">#1F1F1F</color>
     <color name="gray_300">#C9C9C9</color>
@@ -47,8 +47,8 @@
     <color name="green_success_100">#E4F4EC</color>
     <color name="green_success_200">#ACF5C1</color>
     <color name="green_success_200_night">#0D6A27</color>
-    <color name="green_success_500">#4FAE80</color>
-    <color name="green_success_500_night">#60B78D</color>
+    <color name="green_success_500">#2FA36B</color>
+    <color name="green_success_500_night">#4CC38A</color>
     <color name="green_success_700">#377D71</color>
     <color name="green_success_700_night">#3F8F81</color>
     <color name="green_success_900">#2A7050</color>

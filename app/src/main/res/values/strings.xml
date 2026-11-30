@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 
 <!DOCTYPE resources [
-    <!ENTITY appName "Linphone">
+    <!ENTITY appName "外线电话">
 ]>
 
 <resources>
@@ -207,8 +207,8 @@
 
     <!-- Main navigation items -->
     <string name="bottom_navigation_contacts_label">Contacts</string>
-    <string name="bottom_navigation_calls_label">Calls</string>
-    <string name="bottom_navigation_conversations_label">Conversations</string>
+    <string name="bottom_navigation_calls_label">Dialer</string>
+    <string name="bottom_navigation_conversations_label">Messages</string>
     <string name="bottom_navigation_meetings_label">Meetings</string>
 
     <!-- Side menu -->

@@ -14,7 +14,7 @@ plugins {
     alias(libs.plugins.navigation)
 }
 
-val packageName = "org.linphone"
+val packageName = "com.hck8288.sipdialer"
 val useDifferentPackageNameForDebugBuild = false
 
 val sdkPath = providers.gradleProperty("LinphoneSdkBuildDir").get()
@@ -106,8 +106,8 @@ android {
         applicationId = packageName
         minSdk = 28 // Android 9 (Pie)
         targetSdk = 37 // Android 17 (Cinnamon Bun)
-        versionCode = 602010 // 6.02.010
-        versionName = "6.3.0-alpha"
+        versionCode = 602011
+        versionName = "7.0.0-sip1"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
