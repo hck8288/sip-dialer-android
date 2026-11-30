@@ -174,6 +174,10 @@ class ActiveCallFragment : GenericCallFragment() {
         numpadBottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         numpadBottomSheetBehavior.skipCollapsed = true
 
+        binding.bottomBar.mainActions.setKeypadClickListener {
+            numpadBottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+        }
+
         val callStatsBottomSheetBehavior = BottomSheetBehavior.from(binding.callStats.root)
         callStatsBottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         callStatsBottomSheetBehavior.skipCollapsed = true

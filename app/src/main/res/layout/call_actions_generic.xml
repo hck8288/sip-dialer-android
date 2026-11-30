@@ -4,10 +4,12 @@
 
     <data>
         <import type="android.view.View" />
-        <import type="org.linphone.ui.call.conference.viewmodel.ConferenceViewModel" />
         <variable
             name="viewModel"
             type="org.linphone.ui.call.viewmodel.CurrentCallViewModel" />
+        <variable
+            name="keypadClickListener"
+            type="View.OnClickListener" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -16,120 +18,199 @@
         android:background="@drawable/shape_call_bottom_sheet_background">
 
         <ImageView
-            android:onClick="@{() -> viewModel.toggleExpandActionsMenu()}"
             android:id="@+id/call_actions_handle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:padding="11dp"
-            android:src="@drawable/animated_caret_to_handle"
-            android:contentDescription="@string/content_description_toggle_bottom_sheet"
-            app:tint="@color/bc_white"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <ImageView
-            android:onClick="@{() -> viewModel.hangUp()}"
-            android:id="@+id/hang_up"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/call_button_size"
-            android:layout_marginStart="16dp"
-            android:paddingStart="30dp"
-            android:paddingEnd="30dp"
-            android:paddingTop="15dp"
-            android:paddingBottom="15dp"
-            android:src="@drawable/phone_disconnect"
-            android:contentDescription="@string/content_description_hang_up_call"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.toggleExpandActionsMenu()}"
+            android:padding="10dp"
+            android:src="@drawable/shape_drawer_handle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/in_call_label_color" />
+
+        <GridLayout
+            android:id="@+id/actions_grid"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:rowCount="2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/call_actions_handle"
+            app:layout_constraintBottom_toTopOf="@id/hang_up">
+
+            <LinearLayout
+                android:layout_width="94dp"
+                android:layout_height="82dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/toggle_mute_mic"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:contentDescription="@string/call_action_mute"
+                    android:onClick="@{() -> viewModel.toggleMuteMicrophone()}"
+                    android:padding="16dp"
+                    android:src="@{viewModel.isMicrophoneMuted ? @drawable/microphone_slash : @drawable/microphone, default=@drawable/microphone}"
+                    app:tint="@color/bc_white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/call_action_mute"
+                    android:textColor="#DDE6EE"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="94dp"
+                android:layout_height="82dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/change_audio_output"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:contentDescription="@string/call_action_speaker"
+                    android:onClick="@{() -> viewModel.changeAudioOutputDevice()}"
+                    android:padding="16dp"
+                    android:src="@drawable/speaker_high"
+                    app:tint="@color/bc_white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/call_action_speaker"
+                    android:textColor="#DDE6EE"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="94dp"
+                android:layout_height="82dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/call_keypad"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:contentDescription="@string/call_action_keypad"
+                    android:onClick="@{keypadClickListener}"
+                    android:padding="16dp"
+                    android:src="@drawable/numpad"
+                    app:tint="@color/bc_white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/call_action_keypad"
+                    android:textColor="#DDE6EE"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="94dp"
+                android:layout_height="82dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/pause_call_grid"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:contentDescription="@string/call_action_pause_call"
+                    android:onClick="@{() -> viewModel.togglePause()}"
+                    android:padding="16dp"
+                    android:src="@drawable/pause_fill"
+                    app:tint="@color/bc_white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/call_action_pause_call"
+                    android:textColor="#DDE6EE"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="94dp"
+                android:layout_height="82dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/record_call_grid"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:contentDescription="@string/call_action_record_call"
+                    android:onClick="@{() -> viewModel.toggleRecording()}"
+                    android:padding="16dp"
+                    android:src="@drawable/record_fill"
+                    app:tint="@color/bc_white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/call_action_record_call"
+                    android:textColor="#DDE6EE"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="94dp"
+                android:layout_height="82dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/more_actions"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:contentDescription="@string/call_action_more"
+                    android:onClick="@{() -> viewModel.toggleExpandActionsMenu()}"
+                    android:padding="16dp"
+                    android:src="@drawable/dots_three_vertical"
+                    app:tint="@color/bc_white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/call_action_more"
+                    android:textColor="#DDE6EE"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </GridLayout>
+
+        <ImageView
+            android:id="@+id/hang_up"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginBottom="12dp"
             android:background="@drawable/squircle_red_button_background"
-            app:tint="@color/bc_white"
-            app:layout_constraintTop_toBottomOf="@id/call_actions_handle"
+            android:contentDescription="@string/call_action_hang_up"
+            android:onClick="@{() -> viewModel.hangUp()}"
+            android:padding="18dp"
+            android:src="@drawable/phone_disconnect"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"/>
-
-        <ImageView
-            android:onClick="@{() -> viewModel.toggleVideo()}"
-            android:id="@+id/toggle_video"
-            android:layout_width="@dimen/call_button_size"
-            android:layout_height="@dimen/call_button_size"
-            android:layout_marginEnd="16dp"
-            android:padding="@dimen/call_button_icon_padding"
-            android:enabled="@{!viewModel.isPaused &amp;&amp; !viewModel.isPausedByRemote &amp;&amp; !viewModel.videoUpdateInProgress &amp;&amp; (!viewModel.conferenceModel.isCurrentCallInConference || viewModel.conferenceModel.conferenceLayout != ConferenceViewModel.AUDIO_ONLY_LAYOUT)}"
-            android:visibility="gone"
-            android:src="@{viewModel.isSendingVideo ? @drawable/video_camera : @drawable/video_camera_slash, default=@drawable/video_camera}"
-            android:background="@drawable/in_call_button_background_red"
-            android:contentDescription="@string/content_description_toggle_video"
-            app:tint="@color/in_call_button_tint_color"
-            app:layout_constraintHorizontal_bias="1"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintTop_toBottomOf="@id/call_actions_handle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@id/hang_up"
-            app:layout_constraintEnd_toStartOf="@id/toggle_mute_mic" />
-
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:id="@+id/video_update_in_progress"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="@{viewModel.videoUpdateInProgress ? View.VISIBLE : View.GONE}"
-            android:indeterminate="true"
-            app:indicatorColor="?attr/color_main1_500"
-            app:layout_constraintTop_toTopOf="@id/toggle_video"
-            app:layout_constraintBottom_toBottomOf="@id/toggle_video"
-            app:layout_constraintStart_toStartOf="@id/toggle_video"
-            app:layout_constraintEnd_toEndOf="@id/toggle_video"/>
-
-        <org.linphone.ui.call.view.VuMeterView
-            android:id="@+id/record_volume_vu_meter"
-            android:onClick="@{() -> viewModel.toggleMuteMicrophone()}"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/in_call_button_background_red"
-            vuMeterPercentage="@{viewModel.microphoneRecordingVolume}"
-            app:layout_constraintTop_toTopOf="@id/toggle_mute_mic"
-            app:layout_constraintBottom_toBottomOf="@id/toggle_mute_mic"
-            app:layout_constraintStart_toStartOf="@id/toggle_mute_mic"
-            app:layout_constraintEnd_toEndOf="@id/toggle_mute_mic" />
-
-        <ImageView
-            android:id="@+id/toggle_mute_mic"
-            android:layout_width="@dimen/call_button_size"
-            android:layout_height="@dimen/call_button_size"
-            android:layout_marginEnd="16dp"
-            android:padding="@dimen/call_button_icon_padding"
-            android:src="@{viewModel.isMicrophoneMuted ? @drawable/microphone_slash : @drawable/microphone, default=@drawable/microphone}"
-            android:contentDescription="@string/content_description_toggle_microphone"
-            app:tint="@color/in_call_button_tint_color"
-            app:layout_constraintTop_toBottomOf="@id/call_actions_handle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@id/toggle_video"
-            app:layout_constraintEnd_toStartOf="@id/change_audio_output" />
-
-        <org.linphone.ui.call.view.VuMeterView
-            android:id="@+id/playback_volume_vu_meter"
-            android:onClick="@{() -> viewModel.changeAudioOutputDevice()}"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/in_call_button_background_red"
-            vuMeterPercentage="@{viewModel.playbackVolume}"
-            app:layout_constraintTop_toTopOf="@id/change_audio_output"
-            app:layout_constraintBottom_toBottomOf="@id/change_audio_output"
-            app:layout_constraintStart_toStartOf="@id/change_audio_output"
-            app:layout_constraintEnd_toEndOf="@id/change_audio_output" />
-
-        <ImageView
-            android:id="@+id/change_audio_output"
-            android:layout_width="@dimen/call_button_size"
-            android:layout_height="@dimen/call_button_size"
-            android:layout_marginEnd="16dp"
-            android:padding="@dimen/call_button_icon_padding"
-            android:src="@{viewModel.isHdmiEnabled ? @drawable/monitor : viewModel.isHearingAidEnabled ? @drawable/ear : viewModel.isHeadsetEnabled ? @drawable/headset : viewModel.isBluetoothEnabled ? @drawable/bluetooth : viewModel.isSpeakerEnabled ? @drawable/speaker_high : @drawable/speaker_slash, default=@drawable/speaker_slash}"
-            android:contentDescription="@string/content_description_change_output_audio_device"
-            app:tint="@color/in_call_button_tint_color"
-            app:layout_constraintTop_toBottomOf="@id/call_actions_handle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@id/toggle_mute_mic"
-            app:layout_constraintEnd_toEndOf="parent" />
-
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:tint="@color/bc_white" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

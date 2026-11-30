@@ -65,8 +65,8 @@
     <dimen name="bottom_nav_bar_label_text_size">11sp</dimen>
 
     <dimen name="call_remote_video_top_margin">70dp</dimen> <!-- Size of top text + top & bottom margins -->
-    <dimen name="call_main_actions_menu_height">110dp</dimen>
-    <dimen name="call_all_actions_menu_height">345dp</dimen> <!-- sum of above two -->
+    <dimen name="call_main_actions_menu_height">300dp</dimen>
+    <dimen name="call_all_actions_menu_height">300dp</dimen> <!-- fixed 2x3 grid -->
     <dimen name="call_main_actions_menu_margin">115dp</dimen>
     <dimen name="call_round_corners_texture_view_radius">20dp</dimen>
     <dimen name="call_pip_round_corners_texture_view_radius">5dp</dimen>

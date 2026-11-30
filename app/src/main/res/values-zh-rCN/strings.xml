@@ -966,4 +966,9 @@
     <string name="onboarding_qr_hint">将 PBX 生成的配置二维码放入取景框</string>
     <string name="onboarding_qr_invalid">二维码格式不支持</string>
     <string name="onboarding_qr_filled">已从二维码导入，请确认后保存</string>
+
+    <string name="call_action_mute">静音</string>
+    <string name="call_action_speaker">免提</string>
+    <string name="call_action_keypad">键盘</string>
+    <string name="call_action_more">更多</string>
 </resources>
