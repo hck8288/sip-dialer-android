@@ -53,12 +53,12 @@
                     android:id="@+id/toggle_mute_mic"
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:background="@{viewModel.isMicrophoneMuted ? @drawable/shape_round_in_call_selected_white_bg : @drawable/shape_round_in_call_button_background}"
                     android:contentDescription="@string/call_action_mute"
                     android:onClick="@{() -> viewModel.toggleMuteMicrophone()}"
                     android:padding="16dp"
                     android:src="@{viewModel.isMicrophoneMuted ? @drawable/microphone_slash : @drawable/microphone, default=@drawable/microphone}"
-                    app:tint="@color/bc_white" />
+                    app:tint="@{viewModel.isMicrophoneMuted ? @color/gray_900 : @color/bc_white, default=@color/bc_white}" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -79,12 +79,12 @@
                     android:id="@+id/change_audio_output"
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:background="@{viewModel.isSpeakerEnabled ? @drawable/shape_round_in_call_selected_white_bg : @drawable/shape_round_in_call_button_background}"
                     android:contentDescription="@string/call_action_speaker"
                     android:onClick="@{() -> viewModel.changeAudioOutputDevice()}"
                     android:padding="16dp"
                     android:src="@drawable/speaker_high"
-                    app:tint="@color/bc_white" />
+                    app:tint="@{viewModel.isSpeakerEnabled ? @color/gray_900 : @color/bc_white, default=@color/bc_white}" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -131,18 +131,18 @@
                     android:id="@+id/pause_call_grid"
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:background="@{viewModel.isPaused ? @drawable/shape_round_in_call_selected_white_bg : @drawable/shape_round_in_call_button_background}"
                     android:contentDescription="@string/call_action_pause_call"
                     android:onClick="@{() -> viewModel.togglePause()}"
                     android:padding="16dp"
                     android:src="@drawable/pause_fill"
-                    app:tint="@color/bc_white" />
+                    app:tint="@{viewModel.isPaused ? @color/gray_900 : @color/bc_white, default=@color/bc_white}" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/call_action_pause_call"
+                    android:text="@{viewModel.isPaused ? @string/call_action_resume_call : @string/call_action_pause_call, default=@string/call_action_pause_call}"
                     android:textColor="#DDE6EE"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -157,7 +157,7 @@
                     android:id="@+id/record_call_grid"
                     android:layout_width="56dp"
                     android:layout_height="56dp"
-                    android:background="@drawable/shape_round_in_call_button_background"
+                    android:background="@{viewModel.isRecording ? @drawable/shape_round_in_call_selected_red_bg : @drawable/shape_round_in_call_button_background}"
                     android:contentDescription="@string/call_action_record_call"
                     android:onClick="@{() -> viewModel.toggleRecording()}"
                     android:padding="16dp"
@@ -168,7 +168,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/call_action_record_call"
+                    android:text="@{viewModel.isRecording ? @string/call_action_stop_record_call : @string/call_action_record_call, default=@string/call_action_record_call}"
                     android:textColor="#DDE6EE"
                     android:textSize="11sp" />
             </LinearLayout>
