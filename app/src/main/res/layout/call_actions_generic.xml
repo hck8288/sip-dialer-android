@@ -58,7 +58,7 @@
                     android:onClick="@{() -> viewModel.toggleMuteMicrophone()}"
                     android:padding="16dp"
                     android:src="@{viewModel.isMicrophoneMuted ? @drawable/microphone_slash : @drawable/microphone, default=@drawable/microphone}"
-                    app:tint="@{viewModel.isMicrophoneMuted ? @color/gray_900 : @color/bc_white, default=@color/bc_white}" />
+                    app:tint="@color/bc_white" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -84,7 +84,7 @@
                     android:onClick="@{() -> viewModel.changeAudioOutputDevice()}"
                     android:padding="16dp"
                     android:src="@drawable/speaker_high"
-                    app:tint="@{viewModel.isSpeakerEnabled ? @color/gray_900 : @color/bc_white, default=@color/bc_white}" />
+                    app:tint="@color/bc_white" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -136,7 +136,7 @@
                     android:onClick="@{() -> viewModel.togglePause()}"
                     android:padding="16dp"
                     android:src="@drawable/pause_fill"
-                    app:tint="@{viewModel.isPaused ? @color/gray_900 : @color/bc_white, default=@color/bc_white}" />
+                    app:tint="@color/bc_white" />
 
                 <TextView
                     android:layout_width="wrap_content"

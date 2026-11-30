@@ -20,6 +20,7 @@
 package org.linphone.ui.call.fragment
 
 import android.app.Dialog
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.LayoutInflater
@@ -29,6 +30,7 @@ import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import androidx.activity.OnBackPressedCallback
 import androidx.annotation.UiThread
+import androidx.core.content.ContextCompat
 import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.view.doOnLayout
 import androidx.lifecycle.ViewModelProvider
@@ -173,6 +175,19 @@ class ActiveCallFragment : GenericCallFragment() {
         val numpadBottomSheetBehavior = BottomSheetBehavior.from(binding.callNumpad.root)
         numpadBottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         numpadBottomSheetBehavior.skipCollapsed = true
+
+        val white = ContextCompat.getColor(requireContext(), R.color.bc_white)
+        val dark = ContextCompat.getColor(requireContext(), R.color.gray_main2_900)
+        val actions = binding.bottomBar.mainActions
+        callViewModel.isMicrophoneMuted.observe(viewLifecycleOwner) { muted ->
+            actions.toggleMuteMic?.imageTintList = ColorStateList.valueOf(if (muted == true) dark else white)
+        }
+        callViewModel.isSpeakerEnabled.observe(viewLifecycleOwner) { speaker ->
+            actions.changeAudioOutput?.imageTintList = ColorStateList.valueOf(if (speaker == true) dark else white)
+        }
+        callViewModel.isPaused.observe(viewLifecycleOwner) { paused ->
+            actions.pauseCallGrid?.imageTintList = ColorStateList.valueOf(if (paused == true) dark else white)
+        }
 
         binding.bottomBar.mainActions.setKeypadClickListener {
             numpadBottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
