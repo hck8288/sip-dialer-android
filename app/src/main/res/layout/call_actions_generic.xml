@@ -10,6 +10,9 @@
         <variable
             name="keypadClickListener"
             type="View.OnClickListener" />
+        <variable
+            name="moreClickListener"
+            type="View.OnClickListener" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -182,7 +185,7 @@
                     android:layout_height="56dp"
                     android:background="@drawable/shape_round_in_call_button_background"
                     android:contentDescription="@string/call_action_more"
-                    android:onClick="@{() -> viewModel.toggleExpandActionsMenu()}"
+                    android:onClick="@{moreClickListener}"
                     android:padding="16dp"
                     android:src="@drawable/dots_three_vertical"
                     app:tint="@color/bc_white" />

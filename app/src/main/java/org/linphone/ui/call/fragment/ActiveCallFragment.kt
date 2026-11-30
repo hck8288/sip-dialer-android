@@ -178,6 +178,7 @@ class ActiveCallFragment : GenericCallFragment() {
             numpadBottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
         }
 
+
         val callStatsBottomSheetBehavior = BottomSheetBehavior.from(binding.callStats.root)
         callStatsBottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         callStatsBottomSheetBehavior.skipCollapsed = true
@@ -187,6 +188,11 @@ class ActiveCallFragment : GenericCallFragment() {
         )
         callMediaEncryptionStatsBottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         callMediaEncryptionStatsBottomSheetBehavior.skipCollapsed = true
+
+        binding.bottomBar.mainActions.setMoreClickListener {
+            callMediaEncryptionStatsBottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
+            callStatsBottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
+        }
 
         binding.setBackClickListener {
             (requireActivity() as CallActivity).goToMainActivity()
