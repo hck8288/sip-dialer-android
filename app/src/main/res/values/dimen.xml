@@ -17,7 +17,7 @@
     <dimen name="assistant_title_top_margin">30dp</dimen>
 
     <dimen name="avatar_bubble_size">30dp</dimen>
-    <dimen name="avatar_list_cell_size">45dp</dimen>
+    <dimen name="avatar_list_cell_size">48dp</dimen>
     <dimen name="avatar_favorite_list_cell_size">50dp</dimen>
     <dimen name="avatar_big_size">100dp</dimen>
     <dimen name="avatar_in_call_size">100dp</dimen>

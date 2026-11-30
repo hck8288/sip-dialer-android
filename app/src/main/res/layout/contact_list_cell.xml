@@ -27,8 +27,8 @@
         android:layout_height="wrap_content"
         android:paddingStart="4dp"
         android:paddingEnd="16dp"
-        android:paddingTop="5dp"
-        android:paddingBottom="5dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp"
         android:background="@drawable/primary_cell_background">
 
         <androidx.appcompat.widget.AppCompatTextView
@@ -40,7 +40,7 @@
             android:text="@{model.firstLetter, default=`A`}"
             android:visibility="@{firstContactStartingByThatLetter ? View.VISIBLE : View.INVISIBLE}"
             android:textColor="?attr/color_main2_400"
-            android:textSize="20sp"
+            android:textSize="16sp"
             android:gravity="center"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -59,15 +59,24 @@
             app:layout_constraintStart_toEndOf="@id/header"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/gray_200"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/default_text_style"
             android:id="@+id/contact_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{model.name, default=`John Doe`}"
-            android:textSize="14sp"
+            android:textSize="16sp"
             android:layout_marginStart="10dp"
-            android:textColor="?attr/color_main2_800"
+            android:textColor="?attr/color_main2_900"
+            android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@id/avatar"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>
