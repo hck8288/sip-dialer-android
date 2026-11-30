@@ -56,7 +56,7 @@
             bind:viewModel="@{viewModel}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="@{viewModel.isFileAttachmentsListOpen ? View.VISIBLE : View.GONE, default=gone}"
+            android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@id/edit_area" />
 
         <androidx.emoji2.emojipicker.EmojiPickerView
@@ -64,7 +64,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/chat_room_emoji_picker_height"
             android:background="?attr/color_grey_100"
-            android:visibility="@{viewModel.isEmojiPickerOpen ? View.VISIBLE : View.GONE, default=gone}"
+            android:visibility="gone"
             app:emojiPickedListener="@{(emoji) -> viewModel.insertEmoji(emoji.emoji)}"
             app:emojiGridRows="5"
             app:layout_constraintTop_toBottomOf="@id/attachments" />
@@ -74,7 +74,7 @@
             layout="@layout/chat_conversation_file_pickers"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="@{viewModel.areFilePickersOpen ? View.VISIBLE : View.GONE, default=gone}"
+            android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@id/emoji_picker"
             bind:openMediaPickerClickListener="@{openMediaPickerClickListener}"
             bind:openCameraClickListener="@{openCameraClickListener}"
@@ -86,7 +86,7 @@
             bind:viewModel="@{viewModel}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="@{viewModel.isParticipantsListOpen ? View.VISIBLE : View.GONE, default=gone}"
+            android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@id/file_pickers" />
 
         <androidx.constraintlayout.widget.Barrier
@@ -105,7 +105,7 @@
             android:padding="8dp"
             android:contentDescription="@string/content_description_chat_open_emoji_picker"
             android:src="@{viewModel.isEmojiPickerOpen ? @drawable/x : @drawable/smiley, default=@drawable/smiley}"
-            android:visibility="@{viewModel.isVoiceRecording ? View.INVISIBLE : (viewModel.isKeyboardOpen &amp;&amp; viewModel.isFileTransferServerAvailable) ? View.GONE : View.VISIBLE}"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/message_area_background"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@id/message_area_background"
@@ -121,7 +121,7 @@
             android:padding="8dp"
             android:contentDescription="@string/content_description_chat_open_attach_file"
             android:src="@{viewModel.areFilePickersOpen ? @drawable/x : @drawable/paperclip, default=@drawable/paperclip}"
-            android:visibility="@{viewModel.isVoiceRecording ? View.INVISIBLE : !viewModel.isFileTransferServerAvailable ? View.GONE : View.VISIBLE}"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/message_area_background"
             app:layout_constraintEnd_toStartOf="@id/message_area_background"
             app:layout_constraintStart_toEndOf="@id/emoji_picker_toggle"
@@ -207,7 +207,7 @@
             android:layout_width="40dp"
             android:layout_height="0dp"
             android:layout_marginEnd="4dp"
-            android:visibility="@{viewModel.isCallConversation || viewModel.textToSend.length() > 0 || viewModel.attachments.size() > 0 || viewModel.isVoiceRecording || !viewModel.isFileTransferServerAvailable || viewModel.isEditing ? View.GONE : View.VISIBLE}"
+            android:visibility="gone"
             android:onClick="@{() -> viewModel.startVoiceMessageRecording()}"
             android:padding="8dp"
             android:src="@drawable/microphone"
