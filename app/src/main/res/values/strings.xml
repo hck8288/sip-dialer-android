@@ -1096,4 +1096,5 @@
     <string name="dialer_collapse">⌄</string>
     <string name="dialer_expand">⌃</string>
     <string name="dialer_no_recents">暂无最近通话</string>
+    <string name="chat_sms_billing_hint">单条 70 字，超出自动分段 · 由运营商计费</string>
 </resources>

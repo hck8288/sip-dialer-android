@@ -159,10 +159,25 @@
             android:text="@={viewModel.textToSend}"
             android:textSize="14sp"
             android:enabled="@{!viewModel.isVoiceRecording}"
-            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/sms_billing_hint"
             app:layout_constraintEnd_toStartOf="@id/send_barrier"
             app:layout_constraintStart_toStartOf="@id/message_area_background"
             app:layout_constraintTop_toBottomOf="@id/top_barrier" />
+
+        <TextView
+            android:id="@+id/sms_billing_hint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingTop="2dp"
+            android:paddingBottom="6dp"
+            android:text="@string/chat_sms_billing_hint"
+            android:textColor="?attr/color_main2_400"
+            android:textSize="10sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/message_to_send" />
 
         <androidx.constraintlayout.widget.Barrier
             android:id="@+id/send_barrier"
