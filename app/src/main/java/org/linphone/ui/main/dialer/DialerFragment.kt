@@ -193,7 +193,7 @@ class DialerFragment : GenericFragment() {
             }
 
             val rows = logs.take(MAX_RECENTS).map { log ->
-                val address = log.peerAddress
+                val address = log.address
                 val name = LinphoneUtils.getDisplayName(address)
                 val value = address?.username ?: ""
                 val time = TimestampUtils.timeToString(log.startDate)
@@ -237,12 +237,12 @@ class DialerFragment : GenericFragment() {
             }
             rowView.addView(text, LinearLayout.LayoutParams(0, -2, 1f))
 
-            val time = TextView(requireContext()).apply {
-                text = row.time
+            val timeView = TextView(requireContext()).apply {
+                setText(row.time)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
                 setTextColor(ContextCompat.getColor(requireContext(), R.color.gray_main2_500))
             }
-            rowView.addView(time)
+            rowView.addView(timeView)
 
             rowView.setOnClickListener {
                 number = row.number
