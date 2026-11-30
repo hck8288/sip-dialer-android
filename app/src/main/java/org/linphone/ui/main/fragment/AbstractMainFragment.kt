@@ -144,7 +144,7 @@ abstract class AbstractMainFragment : GenericMainFragment() {
         viewModel.navigateToContactsEvent.observe(viewLifecycleOwner) {
             it.consume {
                 if (currentFragmentId != R.id.contactsListFragment) {
-                    goToContactsList()
+                    findNavController().navigate(R.id.action_global_contactsListFragment)
                 }
             }
         }
@@ -152,7 +152,23 @@ abstract class AbstractMainFragment : GenericMainFragment() {
         viewModel.navigateToHistoryEvent.observe(viewLifecycleOwner) {
             it.consume {
                 if (currentFragmentId != R.id.historyListFragment) {
-                    goToHistoryList()
+                    findNavController().navigate(R.id.action_global_historyListFragment)
+                }
+            }
+        }
+
+        viewModel.navigateToDialerEvent.observe(viewLifecycleOwner) {
+            it.consume {
+                if (currentFragmentId != R.id.startCallFragment) {
+                    findNavController().navigate(R.id.action_global_startCallFragment)
+                }
+            }
+        }
+
+        viewModel.navigateToSettingsEvent.observe(viewLifecycleOwner) {
+            it.consume {
+                if (currentFragmentId != R.id.settingsFragment) {
+                    findNavController().navigate(R.id.action_global_settingsFragment)
                 }
             }
         }
@@ -160,7 +176,7 @@ abstract class AbstractMainFragment : GenericMainFragment() {
         viewModel.navigateToConversationsEvent.observe(viewLifecycleOwner) {
             it.consume {
                 if (currentFragmentId != R.id.conversationsListFragment) {
-                    goToConversationsList()
+                    findNavController().navigate(R.id.action_global_conversationsListFragment)
                 }
             }
         }
@@ -181,7 +197,7 @@ abstract class AbstractMainFragment : GenericMainFragment() {
 
         sharedViewModel.currentlyDisplayedFragment.observe(viewLifecycleOwner) {
             viewModel.contactsSelected.value = it == R.id.contactsListFragment
-            viewModel.callsSelected.value = it == R.id.historyListFragment
+            viewModel.callsSelected.value = it == R.id.startCallFragment || it == R.id.historyListFragment
             viewModel.conversationsSelected.value = it == R.id.conversationsListFragment
             viewModel.meetingsSelected.value = it == R.id.meetingsListFragment
         }
@@ -320,19 +336,19 @@ abstract class AbstractMainFragment : GenericMainFragment() {
 
         sharedViewModel.navigateToContactsEvent.observe(viewLifecycleOwner) {
             it.consume {
-                goToContactsList()
+                findNavController().navigate(R.id.action_global_contactsListFragment)
             }
         }
 
         sharedViewModel.navigateToHistoryEvent.observe(viewLifecycleOwner) {
             it.consume {
-                goToHistoryList()
+                findNavController().navigate(R.id.action_global_historyListFragment)
             }
         }
 
         sharedViewModel.navigateToConversationsEvent.observe(viewLifecycleOwner) {
             it.consume {
-                goToConversationsList()
+                findNavController().navigate(R.id.action_global_conversationsListFragment)
             }
         }
 

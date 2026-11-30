@@ -84,6 +84,14 @@ open class AbstractMainViewModel
         MutableLiveData()
     }
 
+    val navigateToDialerEvent: MutableLiveData<Event<Boolean>> by lazy {
+        MutableLiveData()
+    }
+
+    val navigateToSettingsEvent: MutableLiveData<Event<Boolean>> by lazy {
+        MutableLiveData()
+    }
+
     val navigateToContactsEvent: MutableLiveData<Event<Boolean>> by lazy {
         MutableLiveData()
     }
@@ -269,6 +277,14 @@ open class AbstractMainViewModel
     @UiThread
     fun navigateToHistory() {
         navigateToHistoryEvent.value = Event(true)
+    }
+
+    fun navigateToDialer() {
+        navigateToDialerEvent.value = Event(true)
+    }
+
+    fun navigateToSettings() {
+        navigateToSettingsEvent.value = Event(true)
     }
 
     @UiThread

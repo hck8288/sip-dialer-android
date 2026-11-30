@@ -101,7 +101,10 @@ class StartCallFragment : GenericAddressPickerFragment() {
 
         binding.lifecycleOwner = viewLifecycleOwner
 
-        viewModel.title.value = getString(R.string.history_call_start_title)
+        viewModel.title.value = getString(R.string.dialer_tab_label)
+        binding.back.visibility = View.GONE
+        binding.title.text = getString(R.string.dialer_tab_label)
+        binding.groupCall.visibility = View.GONE
         binding.viewModel = viewModel
         observeToastEvents(viewModel)
 

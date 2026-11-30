@@ -21,7 +21,7 @@
         <androidx.appcompat.widget.AppCompatTextView
             style="@style/bottom_nav_bar_label_style"
             android:id="@+id/calls"
-            android:onClick="@{() -> viewModel.navigateToHistory()}"
+            android:onClick="@{() -> viewModel.navigateToDialer()}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingTop="9dp"
@@ -30,7 +30,7 @@
             android:background="@drawable/squircle_transparent_button_background"
             android:drawablePadding="4dp"
             android:drawableTint="@{viewModel.callsSelected ? @color/main1_500 : @color/main2_600, default=@color/main2_600}"
-            android:text="@string/bottom_navigation_calls_label"
+            android:text="@string/dialer_tab_label"
             textFont="@{viewModel.callsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/contacts"
@@ -85,7 +85,7 @@
             android:visibility="@{viewModel.hideConversations ? View.GONE : View.VISIBLE}"
             textFont="@{viewModel.conversationsSelected ? NotoSansFont.NotoSansBold : NotoSansFont.NotoSansRegular}"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/settings"
             app:layout_constraintStart_toEndOf="@id/contacts"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -101,6 +101,25 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="@id/conversations"
             app:layout_constraintEnd_toEndOf="@id/conversations"/>
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            style="@style/bottom_nav_bar_label_style"
+            android:id="@+id/settings"
+            android:onClick="@{() -> viewModel.navigateToSettings()}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="9dp"
+            android:paddingBottom="8dp"
+            android:drawableTop="@drawable/gear"
+            android:background="@drawable/squircle_transparent_button_background"
+            android:drawablePadding="4dp"
+            android:drawableTint="@color/main2_600"
+            android:text="@string/settings_title"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/conversations"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
