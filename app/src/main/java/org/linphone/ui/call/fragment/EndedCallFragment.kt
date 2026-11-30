@@ -72,18 +72,18 @@ class EndedCallFragment : GenericCallFragment() {
         binding.lifecycleOwner = viewLifecycleOwner
         binding.viewModel = callViewModel
 
-        binding.retryCall.setOnClickListener {
+        binding.retryCall?.setOnClickListener {
             val address = callViewModel.currentCall.remoteAddress
             coreContext.postOnCoreThread { coreContext.startAudioCall(address) }
             requireActivity().finish()
         }
 
-        binding.closeEnded.setOnClickListener {
+        binding.closeEnded?.setOnClickListener {
             requireActivity().finish()
         }
 
         callViewModel.callDuration.observe(viewLifecycleOwner) { duration ->
-            binding.callDurationLabel.text = TimestampUtils.durationToString(duration ?: 0)
+            binding.callDurationLabel?.text = TimestampUtils.durationToString(duration ?: 0)
         }
 
         Log.i("$TAG Showing ended call fragment")
