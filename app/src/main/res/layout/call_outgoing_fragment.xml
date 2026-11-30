@@ -20,7 +20,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/gray_900">
+            android:background="@drawable/call_screen_background">
 
             <ImageView
                 android:id="@+id/call_direction_icon"
@@ -92,7 +92,7 @@
                 android:layout_marginTop="15dp"
                 android:text="@{viewModel.displayedName, default=`John Doe`}"
                 android:textColor="@color/bc_white"
-                android:textSize="22sp"
+                android:textSize="26sp"
                 app:layout_constraintTop_toBottomOf="@id/avatar"
                 app:layout_constraintBottom_toTopOf="@id/address"
                 app:layout_constraintStart_toStartOf="parent"
@@ -105,7 +105,7 @@
                 android:layout_height="wrap_content"
                 android:text="@{viewModel.displayedAddress, default=`sip:johndoe@sip.linphone.org`}"
                 android:textColor="@color/bc_white"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:visibility="@{viewModel.hideSipAddresses ? View.GONE : View.VISIBLE}"
                 app:layout_constraintTop_toBottomOf="@id/name"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -125,7 +125,8 @@
                 app:layout_constraintBottom_toTopOf="@id/bottom_bar"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHeight_max="@dimen/call_video_preview_max_size"
-                app:layout_constraintWidth_max="@dimen/call_video_preview_max_size" />
+                app:layout_constraintWidth_max="@dimen/call_video_preview_max_size" 
+                android:visibility="gone"/>
 
             <include
                 bind:viewModel="@{viewModel}"

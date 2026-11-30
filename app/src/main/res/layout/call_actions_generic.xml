@@ -54,7 +54,7 @@
             android:layout_marginEnd="16dp"
             android:padding="@dimen/call_button_icon_padding"
             android:enabled="@{!viewModel.isPaused &amp;&amp; !viewModel.isPausedByRemote &amp;&amp; !viewModel.videoUpdateInProgress &amp;&amp; (!viewModel.conferenceModel.isCurrentCallInConference || viewModel.conferenceModel.conferenceLayout != ConferenceViewModel.AUDIO_ONLY_LAYOUT)}"
-            android:visibility="@{viewModel.hideVideo ? View.GONE : View.VISIBLE}"
+            android:visibility="gone"
             android:src="@{viewModel.isSendingVideo ? @drawable/video_camera : @drawable/video_camera_slash, default=@drawable/video_camera}"
             android:background="@drawable/in_call_button_background_red"
             android:contentDescription="@string/content_description_toggle_video"
