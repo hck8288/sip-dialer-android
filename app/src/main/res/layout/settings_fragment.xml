@@ -69,6 +69,49 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
+
+                <LinearLayout
+                    android:id="@+id/account_card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/shape_squircle_white_background"
+                    android:orientation="vertical"
+                    android:padding="4dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_max="@dimen/section_max_width">
+
+                    <LinearLayout
+                        android:id="@+id/account_entry"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/settings_account_manage"
+                            android:textColor="?attr/color_main2_900"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="@string/settings_account_manage"
+                            android:src="@drawable/caret_right"
+                            android:tint="?attr/color_main2_500" />
+                    </LinearLayout>
+                </LinearLayout>
+
                 <androidx.appcompat.widget.AppCompatTextView
                     style="@style/section_header_style"
                     android:id="@+id/security"
@@ -86,7 +129,7 @@
                     app:layout_constraintWidth_max="@dimen/section_max_width"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"/>
+                    app:layout_constraintTop_toBottomOf="@id/account_card"/>
 
                 <include
                     android:id="@+id/security_settings"
@@ -217,7 +260,7 @@
                     android:drawableEnd="@{viewModel.expandMeetings ? @drawable/caret_up : @drawable/caret_down, default=@drawable/caret_up}"
                     android:drawableTint="?attr/color_main2_600"
                     android:background="@drawable/squircle_transparent_button_background"
-                    android:visibility="@{viewModel.showMeetingsSettings ? View.VISIBLE : View.GONE}"
+                    android:visibility="gone"
                     app:layout_constraintWidth_max="@dimen/section_max_width"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -230,7 +273,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
-                    android:visibility="@{viewModel.expandMeetings &amp;&amp; viewModel.showMeetingsSettings ? View.VISIBLE : View.GONE, default=gone}"
+                    android:visibility="gone"
                     app:layout_constraintWidth_max="@dimen/section_max_width"
                     app:layout_constraintTop_toBottomOf="@id/meetings"
                     app:layout_constraintStart_toStartOf="parent"
@@ -314,7 +357,7 @@
                     android:layout_marginEnd="16dp"
                     android:layout_marginTop="10dp"
                     android:text="@string/settings_tunnel_title"
-                    android:visibility="@{viewModel.isTunnelAvailable ? View.VISIBLE : View.GONE}"
+                    android:visibility="gone"
                     android:drawableEnd="@{viewModel.expandTunnel ? @drawable/caret_up : @drawable/caret_down, default=@drawable/caret_up}"
                     android:drawableTint="?attr/color_main2_600"
                     android:background="@drawable/squircle_transparent_button_background"
@@ -330,7 +373,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginEnd="16dp"
-                    android:visibility="@{viewModel.isTunnelAvailable &amp;&amp; viewModel.expandTunnel ? View.VISIBLE : View.GONE, default=gone}"
+                    android:visibility="gone"
                     app:layout_constraintWidth_max="@dimen/section_max_width"
                     app:layout_constraintTop_toBottomOf="@id/tunnel"
                     app:layout_constraintStart_toStartOf="parent"
@@ -373,7 +416,7 @@
                     android:drawableEnd="@drawable/caret_right"
                     android:drawableTint="?attr/color_main2_600"
                     android:background="@drawable/squircle_transparent_button_background"
-                    android:visibility="@{viewModel.showDeveloperSettings ? View.VISIBLE : View.GONE, default=gone}"
+                    android:visibility="gone"
                     app:layout_constraintWidth_max="@dimen/section_max_width"
                     app:layout_constraintVertical_bias="0"
                     app:layout_constraintStart_toStartOf="parent"

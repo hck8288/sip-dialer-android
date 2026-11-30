@@ -1142,4 +1142,5 @@
 
     <string name="call_ended_retry">回拨</string>
     <string name="call_ended_done">完成</string>
+    <string name="settings_account_manage">账号与注册</string>
 </resources>

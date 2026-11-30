@@ -146,6 +146,10 @@ class SettingsFragment : GenericMainFragment() {
         binding.viewModel = viewModel
         observeToastEvents(viewModel)
 
+        binding.accountEntry?.setOnClickListener {
+            findNavController().navigate(R.id.action_global_accountProfileFragment)
+        }
+
         binding.setBackClickListener {
             goBack()
         }
