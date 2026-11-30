@@ -960,4 +960,10 @@
     <string name="onboarding_register_failed">注册失败：%1$s</string>
     <string name="onboarding_retry">重试</string>
     <string name="onboarding_register_timeout">注册超时，请检查服务器与端口</string>
+
+    <string name="onboarding_qr_import">从二维码导入配置</string>
+    <string name="onboarding_qr_title">扫描配置二维码</string>
+    <string name="onboarding_qr_hint">将 PBX 生成的配置二维码放入取景框</string>
+    <string name="onboarding_qr_invalid">二维码格式不支持</string>
+    <string name="onboarding_qr_filled">已从二维码导入，请确认后保存</string>
 </resources>

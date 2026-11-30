@@ -2,7 +2,9 @@ package org.linphone.ui.onboarding
 
 import android.Manifest
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import android.os.Handler
 import android.os.Looper
 import android.view.View
@@ -84,6 +86,19 @@ class OnboardingActivity : AppCompatActivity() {
         showAccountPage()
     }
 
+    private val qrLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val raw = result.data?.getStringExtra(QrImportActivity.EXTRA_RAW)
+            if (raw.isNullOrEmpty()) {
+                Toast.makeText(this, R.string.onboarding_qr_invalid, Toast.LENGTH_SHORT).show()
+            } else {
+                applyQrConfig(raw)
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.onboarding_activity)
@@ -100,6 +115,9 @@ class OnboardingActivity : AppCompatActivity() {
         coreContext.postOnCoreThread { core -> core.addListener(coreListener) }
 
         findViewById<Button>(R.id.welcome_start).setOnClickListener { showPage(1) }
+        findViewById<View>(R.id.welcome_qr).setOnClickListener {
+            qrLauncher.launch(Intent(this, QrImportActivity::class.java))
+        }
         findViewById<View>(R.id.welcome_later).setOnClickListener { finish() }
 
         findViewById<Button>(R.id.permissions_continue).setOnClickListener { requestPermissions() }
@@ -107,6 +125,48 @@ class OnboardingActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.account_save).setOnClickListener { saveAccount() }
         findViewById<View>(R.id.account_skip).setOnClickListener { finish() }
+    }
+
+    private fun applyQrConfig(raw: String) {
+        var user = ""
+        var pass = ""
+        var host = ""
+        var port = -1
+        var useTls = true
+
+        try {
+            val uri = Uri.parse(raw)
+            if (uri.scheme.equals("sipdialer", ignoreCase = true)) {
+                val userInfo = uri.userInfo.orEmpty()
+                user = userInfo.substringBefore(":")
+                pass = userInfo.substringAfter(":", "")
+                host = uri.host.orEmpty()
+                port = uri.port
+                useTls = uri.getQueryParameter("tls") != "0"
+            } else if (raw.trim().startsWith("{")) {
+                val json = org.json.JSONObject(raw)
+                user = json.optString("user")
+                pass = json.optString("password")
+                host = json.optString("host")
+                port = json.optInt("port", -1)
+                useTls = json.optBoolean("tls", true)
+            }
+        } catch (e: Exception) {
+            Log.e("$TAG Failed to parse QR: $e")
+        }
+
+        if (user.isEmpty() || host.isEmpty()) {
+            Toast.makeText(this, R.string.onboarding_qr_invalid, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        username.setText(user)
+        password.setText(pass)
+        server.setText(if (port > 0) "$host:$port" else host)
+        tls.isChecked = useTls
+        status.text = getString(R.string.onboarding_qr_filled)
+        status.visibility = View.VISIBLE
+        showAccountPage()
     }
 
     private fun showPage(index: Int) {

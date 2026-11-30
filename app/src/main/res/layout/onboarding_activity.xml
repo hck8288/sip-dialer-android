@@ -106,6 +106,17 @@
                     android:textSize="16sp" />
 
                 <TextView
+                    android:id="@+id/welcome_qr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:padding="12dp"
+                    android:text="@string/onboarding_qr_import"
+                    android:textColor="#3F6E8C"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/welcome_later"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

@@ -138,6 +138,12 @@
         </activity>
 
         <activity
+            android:name=".ui.onboarding.QrImportActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Linphone"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".ui.onboarding.OnboardingActivity"
             android:exported="false"
             android:theme="@style/Theme.Linphone"
