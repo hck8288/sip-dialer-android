@@ -138,6 +138,12 @@
         </activity>
 
         <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Linphone"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".ui.welcome.WelcomeActivity"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTask"

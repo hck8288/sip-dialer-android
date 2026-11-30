@@ -929,4 +929,29 @@
     <string name="dialer_expand">⌃</string>
     <string name="dialer_no_recents">暂无最近通话</string>
     <string name="chat_sms_billing_hint">单条 70 字，超出自动分段 · 由运营商计费</string>
+
+    <string name="onboarding_title">外线电话</string>
+    <string name="onboarding_subtitle">用 Wi-Fi 或流量直接打外线电话，不依赖运营商，不绑定手机号</string>
+    <string name="onboarding_feature1">加密通话 · TLS 信令 + SRTP 媒体</string>
+    <string name="onboarding_feature2">多账号 · 工作号与个人号并存</string>
+    <string name="onboarding_feature3">录音与记录 · 通话录音、记录分组、CSV 导出</string>
+    <string name="onboarding_start">开始配置</string>
+    <string name="onboarding_later">稍后配置</string>
+    <string name="onboarding_perm_title">权限</string>
+    <string name="onboarding_perm_subtitle">来电与通话需要以下权限</string>
+    <string name="onboarding_perm_mic">麦克风 · 通话与录音</string>
+    <string name="onboarding_perm_notif">通知 · 来电横幅与提醒</string>
+    <string name="onboarding_perm_contacts">通讯录 · 显示联系人姓名</string>
+    <string name="onboarding_perm_continue">继续</string>
+    <string name="onboarding_perm_skip">跳过</string>
+    <string name="onboarding_account_title">添加外线账号</string>
+    <string name="onboarding_account_subtitle">填写 PBX 提供的分机信息</string>
+    <string name="onboarding_username">分机号</string>
+    <string name="onboarding_password">密码</string>
+    <string name="onboarding_server">服务器（如 pbx.example.com:5061）</string>
+    <string name="onboarding_use_tls">使用 TLS 加密</string>
+    <string name="onboarding_save">保存并注册</string>
+    <string name="onboarding_skip">稍后设置</string>
+    <string name="onboarding_error_fill">请填写分机号与服务器</string>
+    <string name="onboarding_error_server">服务器地址格式不正确</string>
 </resources>

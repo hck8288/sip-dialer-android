@@ -71,6 +71,7 @@ import org.linphone.ui.main.chat.fragment.ConversationsListFragmentDirections
 import org.linphone.utils.PasswordDialogModel
 import org.linphone.ui.main.viewmodel.MainViewModel
 import org.linphone.ui.main.viewmodel.SharedMainViewModel
+import org.linphone.ui.onboarding.OnboardingActivity
 import org.linphone.ui.welcome.WelcomeActivity
 import org.linphone.utils.AppUtils
 import org.linphone.utils.DialogUtils
@@ -291,7 +292,7 @@ class MainActivity : GenericActivity() {
 
         viewModel.lastAccountRemovedEvent.observe(this) {
             it.consume {
-                startActivity(Intent(this, AssistantActivity::class.java))
+                startActivity(Intent(this, OnboardingActivity::class.java))
             }
         }
 
@@ -432,21 +433,12 @@ class MainActivity : GenericActivity() {
         }
 
         coreContext.postOnCoreThread { core ->
-            if (corePreferences.firstLaunch) {
-                Log.i("$TAG First time Linphone 6.0 has been started, showing Welcome activity")
+            if (core.accountList.isEmpty()) {
+                Log.w("$TAG No account found, showing onboarding")
                 corePreferences.firstLaunch = false
                 coreContext.postOnMainThread {
                     try {
-                        startActivity(Intent(this, WelcomeActivity::class.java))
-                    } catch (ise: IllegalStateException) {
-                        Log.e("$TAG Can't start activity: $ise")
-                    }
-                }
-            } else if (core.accountList.isEmpty()) {
-                Log.w("$TAG No account found, showing Assistant activity")
-                coreContext.postOnMainThread {
-                    try {
-                        startActivity(Intent(this, AssistantActivity::class.java))
+                        startActivity(Intent(this, OnboardingActivity::class.java))
                     } catch (ise: IllegalStateException) {
                         Log.e("$TAG Can't start activity: $ise")
                     }
