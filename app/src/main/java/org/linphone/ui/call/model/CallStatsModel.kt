@@ -30,11 +30,15 @@ import org.linphone.core.Call
 import org.linphone.core.CallStats
 import org.linphone.core.MediaDirection
 import org.linphone.core.StreamType
+import java.util.Locale
 import org.linphone.utils.AppUtils
 
 class CallStatsModel
     @UiThread
     constructor() {
+    val qualityScoreLabel = MutableLiveData<String>()
+    val qualityLabel = MutableLiveData<String>()
+
     val audioCodec = MutableLiveData<String>()
     val audioBandwidth = MutableLiveData<String>()
     val lossRate = MutableLiveData<String>()
@@ -102,6 +106,21 @@ class CallStatsModel
                     "↑ $uploadLoss% ↓ $downloadLoss%"
                 )
                 lossRate.postValue(lossRateLabel)
+
+                val worstLoss = maxOf(uploadLoss, downloadLoss)
+                val jitterMs = stats.jitterBufferSizeMs
+                var score = 5.0 - worstLoss * 0.15 - (jitterMs / 1000.0).coerceAtMost(2.0) * 0.8
+                score = score.coerceIn(1.0, 5.0)
+                qualityScoreLabel.postValue(String.format(Locale.getDefault(), "%.1f", score))
+                qualityLabel.postValue(
+                    when {
+                        score >= 4.5 -> "优秀"
+                        score >= 3.5 -> "良好"
+                        score >= 2.5 -> "一般"
+                        score >= 1.5 -> "较差"
+                        else -> "差"
+                    }
+                )
 
                 val jitterBufferSize = stats.jitterBufferSizeMs.roundToInt()
                 val jitterBufferLabel = AppUtils.getFormattedString(

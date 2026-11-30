@@ -32,6 +32,41 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+
+        <LinearLayout
+            android:id="@+id/quality_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@id/call_stats_handle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{model.qualityLabel, default=`良好`}"
+                android:textColor="#DDE6EE"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@{model.qualityScoreLabel, default=`4.6`}"
+                android:textColor="@color/bc_white"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/call_quality_estimated"
+                android:textColor="#9AA8B5"
+                android:textSize="10sp" />
+        </LinearLayout>
+
         <LinearLayout
             android:id="@+id/audio_stats"
             android:layout_width="match_parent"
@@ -41,7 +76,7 @@
             android:layout_marginTop="10dp"
             android:layout_marginBottom="20dp"
             android:background="@drawable/shape_squircle_gray_600_background"
-            app:layout_constraintTop_toBottomOf="@id/call_stats_handle"
+            app:layout_constraintTop_toBottomOf="@id/quality_header"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toTopOf="@id/video_stats"
