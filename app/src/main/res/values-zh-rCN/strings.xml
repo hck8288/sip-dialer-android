@@ -919,4 +919,13 @@
     <string name="notification_keep_app_alive_description">应用后台保活通知</string>
     <string name="assistant_dialog_phone_number_validation_not_available_register_button_label">用邮箱注册</string>
     <string name="settings_calls_change_ringtone_picker_unavailable_toast">铃声选择器不可用！</string>
+
+    <string name="dialer_number_hint">输入号码</string>
+    <string name="dialer_recents">最近通话</string>
+    <string name="dialer_all">全部</string>
+    <string name="dialer_backspace">退格</string>
+    <string name="dialer_call">拨号</string>
+    <string name="dialer_collapse">⌄</string>
+    <string name="dialer_expand">⌃</string>
+    <string name="dialer_no_recents">暂无最近通话</string>
 </resources>

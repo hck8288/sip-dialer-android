@@ -159,8 +159,8 @@ abstract class AbstractMainFragment : GenericMainFragment() {
 
         viewModel.navigateToDialerEvent.observe(viewLifecycleOwner) {
             it.consume {
-                if (currentFragmentId != R.id.startCallFragment) {
-                    findNavController().navigate(R.id.action_global_startCallFragment)
+                if (currentFragmentId != R.id.dialerFragment) {
+                    findNavController().navigate(R.id.action_global_dialerFragment)
                 }
             }
         }
@@ -197,7 +197,7 @@ abstract class AbstractMainFragment : GenericMainFragment() {
 
         sharedViewModel.currentlyDisplayedFragment.observe(viewLifecycleOwner) {
             viewModel.contactsSelected.value = it == R.id.contactsListFragment
-            viewModel.callsSelected.value = it == R.id.startCallFragment || it == R.id.historyListFragment
+            viewModel.callsSelected.value = it == R.id.dialerFragment || it == R.id.startCallFragment || it == R.id.historyListFragment
             viewModel.conversationsSelected.value = it == R.id.conversationsListFragment
             viewModel.meetingsSelected.value = it == R.id.meetingsListFragment
         }

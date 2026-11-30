@@ -1087,4 +1087,13 @@
     <string name="managed_xml_config_description" translatable="false">Raw XML provisioning content applied on startup.</string>
     <string name="managed_root_ca_title" translatable="false">Root CA certificate</string>
     <string name="managed_root_ca_description" translatable="false">PEM-encoded root certificate(s) used to validate TLS connections.</string>
+
+    <string name="dialer_number_hint">输入号码</string>
+    <string name="dialer_recents">最近通话</string>
+    <string name="dialer_all">全部</string>
+    <string name="dialer_backspace">退格</string>
+    <string name="dialer_call">拨号</string>
+    <string name="dialer_collapse">⌄</string>
+    <string name="dialer_expand">⌃</string>
+    <string name="dialer_no_recents">暂无最近通话</string>
 </resources>
