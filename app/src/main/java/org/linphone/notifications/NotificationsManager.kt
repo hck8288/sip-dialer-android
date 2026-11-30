@@ -1492,8 +1492,8 @@ class NotificationsManager
                     "$TAG Can't use notification call style: $iae"
                 )
             }
-            setColor(context.resources.getColor(R.color.gray_600, context.theme))
-            setColorized(true)
+            setColor(context.resources.getColor(R.color.orange_main_500, context.theme))
+            setColorized(false)
             setOnlyAlertOnce(true)
             setSmallIcon(smallIcon)
             setCategory(NotificationCompat.CATEGORY_CALL)
@@ -1858,7 +1858,7 @@ class NotificationsManager
                     AvatarGenerator(context).setInitials(AppUtils.getInitials(fallbackDisplayName)).buildIcon()
                 )
                 .setKey(fallbackDisplayName)
-                .setImportant(false)
+                .setImportant(true)
                 .build()
     }
 
@@ -2144,8 +2144,8 @@ class NotificationsManager
             context.getString(R.string.notification_channel_call_redirection_id)
         ).apply {
             setContentText(context.getString(R.string.notification_call_redirection_message))
-            setColor(context.resources.getColor(R.color.gray_600, context.theme))
-            setColorized(true)
+            setColor(context.resources.getColor(R.color.orange_main_500, context.theme))
+            setColorized(false)
             setOnlyAlertOnce(true)
             setSmallIcon(R.drawable.linphone_notification)
             setCategory(NotificationCompat.CATEGORY_CALL)
