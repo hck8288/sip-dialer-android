@@ -24,6 +24,7 @@ import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import com.google.android.material.color.MaterialColors
 import androidx.navigation.fragment.findNavController
 import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.R
@@ -91,6 +92,8 @@ class DialerFragment : GenericFragment() {
         refreshRecents()
     }
 
+    private fun themeColor(attr: Int): Int = MaterialColors.getColor(binding.root, attr)
+
     private fun dp(value: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), resources.displayMetrics).toInt()
 
@@ -116,7 +119,7 @@ class DialerFragment : GenericFragment() {
                 text = digit
                 gravity = Gravity.CENTER
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
-                setTextColor(ContextCompat.getColor(requireContext(), R.color.gray_main2_900))
+                setTextColor(themeColor(R.attr.color_main2_900))
                 typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
             }
             container.addView(digitView, FrameLayout.LayoutParams(-1, -1))
@@ -126,7 +129,7 @@ class DialerFragment : GenericFragment() {
                     text = letters
                     gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f)
-                    setTextColor(ContextCompat.getColor(requireContext(), R.color.gray_main2_500))
+                    setTextColor(themeColor(R.attr.color_main2_500))
                     setPadding(0, 0, 0, dp(12))
                 }
                 container.addView(lettersView, FrameLayout.LayoutParams(-1, -1))
@@ -214,7 +217,7 @@ class DialerFragment : GenericFragment() {
             val empty = TextView(requireContext()).apply {
                 text = getString(R.string.dialer_no_recents)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-                setTextColor(ContextCompat.getColor(requireContext(), R.color.gray_main2_500))
+                setTextColor(themeColor(R.attr.color_main2_500))
                 gravity = Gravity.CENTER
             }
             binding.recentsContainer.addView(empty, LinearLayout.LayoutParams(-1, dp(48)))
@@ -232,7 +235,7 @@ class DialerFragment : GenericFragment() {
             val text = TextView(requireContext()).apply {
                 text = row.name
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
-                setTextColor(ContextCompat.getColor(requireContext(), R.color.gray_main2_900))
+                setTextColor(themeColor(R.attr.color_main2_900))
                 typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             }
             rowView.addView(text, LinearLayout.LayoutParams(0, -2, 1f))
@@ -240,7 +243,7 @@ class DialerFragment : GenericFragment() {
             val timeView = TextView(requireContext()).apply {
                 setText(row.time)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
-                setTextColor(ContextCompat.getColor(requireContext(), R.color.gray_main2_500))
+                setTextColor(themeColor(R.attr.color_main2_500))
             }
             rowView.addView(timeView)
 
@@ -252,7 +255,7 @@ class DialerFragment : GenericFragment() {
             binding.recentsContainer.addView(rowView)
 
             val divider = View(requireContext()).apply {
-                setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.gray_200))
+                setBackgroundColor(themeColor(R.attr.color_grey_200))
             }
             binding.recentsContainer.addView(divider, LinearLayout.LayoutParams(-1, 1))
         }
